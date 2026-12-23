@@ -129,3 +129,82 @@ h1 em{margin-top:-.105em}
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{animation-duration:.001ms!important;animation-delay:0s!important;scroll-behavior:auto!important;transition-duration:.001ms!important}
 }
+
+/* Sunlit arrival */
+.hero{--travel:0}
+.hero .scene{scale:calc(1 + var(--travel)*.17);translate:0 calc(var(--travel)*14%);transform-origin:50% 73%}
+header .pill{color:white;background:#151515;border:0;min-height:46px}
+.headline{animation:none;top:12%;translate:0 calc(-14vh * var(--travel));opacity:clamp(0,1 - var(--travel)*2,1)}
+.headline h1{font-size:min(7.65vw,10.5svh)}
+h1 span{display:block;animation:enter .95s .38s var(--ease) both}
+h1 em{margin-top:-.06em;padding:.2em .1em;margin-block:-.23em -.03em;animation:ink 1.28s .68s var(--ease) backwards}
+@keyframes ink{from{clip-path:inset(0 99% 0 0);opacity:.2}to{clip-path:inset(0)}}
+.start-trip{margin:1.2svh auto 0;padding:0 1.25rem;display:flex;align-items:center;justify-content:center;gap:11px;min-height:46px;border:1px solid #e7cbd9;border-radius:55px;background:white;box-shadow:0 5px 22px #54133312;font-size:clamp(.82rem,1vw,1.08rem);animation:enter .8s .95s var(--ease) backwards}
+.start-trip b,.start-trip svg{color:var(--accent)}.start-trip b{font-size:1.15rem}
+.mini{transition:translate .4s var(--ease);box-shadow:0 6px 30px #1b241733}
+.mini:hover{translate:0 -5px}.mini:hover i{background:var(--accent)}
+/* A day in three photographs */
+.diary{height:176svh;background:#fff8f7;--travel:0}
+.daybook{position:sticky;top:0;height:100svh;overflow:hidden}
+.postcard{position:absolute;inset:0;isolation:isolate;color:white;overflow:hidden;--unfold:clamp(0,1 - var(--travel)*2.8,1);clip-path:inset(calc(var(--unfold)*6%) calc(var(--unfold)*9%) round calc(var(--unfold) * 48px));background:#643d29}
+.postcard img,.postcard:after{position:absolute;width:100%;height:100%;inset:0;z-index:-2;transition:opacity .72s ease;opacity:0;scale:calc(1.15 - .15 * var(--travel))}
+.postcard img.active{opacity:1}
+.postcard:after{content:'';z-index:-1;background:linear-gradient(90deg,#31160790,transparent 78%),linear-gradient(transparent 64%,#201707a8);opacity:1}
+.journal{position:absolute;top:26%;left:14%;translate:calc(-6vw * var(--travel)) calc(-6vh * var(--travel))}
+.journal h2{margin:3.5vh 0 7vh;font-size:min(9vw,14vh);letter-spacing:-.075em;font-weight:bold}
+.journal h2 em{color:#ffdaea;font-size:1.26em;display:inline-block;margin-top:-.19em}
+.see-villa{border-radius:40px;padding:14px 24px;background:#fff;color:#25181d}
+.times{display:flex;position:absolute;left:14%;right:14%;bottom:13%;gap:2%;align-items:end}
+.times button{padding-block:14px;width:32%;text-align:left;border-top:1px solid #fff8;position:relative;font-size:clamp(1rem,2vw,2.3rem)}
+.times button:before{content:'';display:block;position:absolute;top:-2px;left:0;width:100%;height:3px;background:#ffdaea;transform-origin:left;transform:scaleX(0);transition:transform .55s var(--ease)}
+.times button[aria-pressed=true]:before{transform:scaleX(1)}
+.times span{display:block;font-size:.76rem;letter-spacing:.08em}
+#villas{background:#fff8f7}
+#villas .tile:first-child img{object-position:50% 85%;scale:1.58;transform-origin:center bottom}
+#villas .tile p{font-size:1.04rem;color:#201919}
+.villa-info{display:block;padding-top:10px;font-size:.89rem;color:#635960}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:8vw;background:white;padding-bottom:140px}
+.notes h2{margin-top:28px}
+.notes summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:14px;padding:24px 0;font-size:clamp(1rem,1.5vw,1.5rem)}
+.notes summary::-webkit-details-marker{display:none}
+.notes summary:after{content:'+';color:var(--accent)}.notes [open] summary:after{content:'−'}
+.notes details{border-bottom:1px solid #dacaD2}
+.notes details p{padding-bottom:24px;color:#4b3f45;max-width:50ch;animation:enter .5s var(--ease)}
+.notes .pill{margin-bottom:22px;border:1px solid #bb166848}
+#estimate{font-weight:700;color:#8c124b}
+.costs{border-radius:12px;background:#f4edea;margin-bottom:22px;padding:6px 13px}
+.costs button{display:flex;align-items:center;justify-content:space-between;text-align:left;width:100%;min-height:44px;border-bottom:1px solid #17120f19;font-size:.9rem}
+.costs button:last-child{border:0}.costs button[aria-pressed=true]{color:#9b114f;font-weight:700}
+#villas .row>h2{line-height:1.22}
+@media(max-width:910px) and (max-aspect-ratio:6/5){
+ .headline{top:16%}.headline h1{font-size:11.6vw}.start-trip{margin-top:2svh}
+}
+@media(max-width:760px){
+ .headline{top:16.5%}.headline h1{font-size:13vw}
+ .hero header{padding:18px 5%}.hero .brand{font-size:1.05rem}
+ .hero .pill{padding:0 13px;font-size:.78rem;gap:6px}
+ .hero .start-trip{font-size:.84rem;margin-top:1.2svh}
+ .mini{bottom:3.5%}.mini span{font-size:.76rem}
+ .journal{top:26%;left:10%}.journal h2{font-size:15vw}
+ .journal small{font-size:.67rem}
+ .postcard{clip-path:inset(calc(var(--unfold)*4%) calc(var(--unfold)*4%) round calc(var(--unfold) * 26px))}
+ .times{left:9%;right:9%;bottom:14%;gap:3%}.times button{width:31%;font-size:clamp(.8rem,3.65vw,1.25rem)}
+ .notes{grid-template-columns:1fr;gap:20px;padding-bottom:105px}
+ .notes h2{margin-top:16px}
+}
+@media(max-width:760px) and (min-aspect-ratio:7/10){.headline h1{font-size:min(11vw,10svh)}}
+@media(max-height:690px) and (min-aspect-ratio:7/10){.start-trip{margin-top:0;min-height:42px}.headline{top:15%}}
+@media(max-height:580px),(prefers-reduced-motion:reduce){.diary{height:auto}.daybook{position:relative;min-height:610px}.postcard{clip-path:none}.journal{top:21%}}
+@media(max-height:540px) and (orientation:landscape){
+ .hero{height:100svh;min-height:330px}
+ .hero header{padding:10px 4%}
+ .hero header .pill{font-size:.74rem;min-height:38px}
+ .hero header .brand{font-size:1.15rem}
+ .headline{top:14%;pointer-events:none}
+ .headline h1{font-size:min(7.6vw,12.7svh)}
+ .start-trip{display:none}
+ .hero .scene{width:100%;height:100%;left:auto}
+ .mini{font-size:.68rem;bottom:5%;padding:7px}
+ .mini img{height:54px;width:65px}
+ .mini i{margin-top:5px}
+}
